@@ -1,22 +1,37 @@
-import type { MouseEvent } from "react";
+import { useState } from "react";
 
-function ListGroup() {
-  let items = ["3DS", "Wii", "Switch", "Wii U", "GameCube", "N64"];
+interface Props {
+  items: string[];
+  heading: string;
+  onSelectItem: (item: string) => void;
+}
+
+function ListGroup({ items, heading, onSelectItem }: Props) {
+  // Hook
+  const [selectedIndex, setSelectedIndex] = useState(-1);
 
   const getMessage = () => {
     return items.length == 0 && <p>No item found</p>;
   };
 
-  // event handler
-  const handleCLick = (event: MouseEvent) => console.log(event);
-
   return (
     <>
-      <h1>List</h1>
+      <h1>{heading}</h1>
       {getMessage()}
       <ul className="list-group">
         {items.map((item, index) => (
-          <li key={item} className="list-group-item" onClick={handleCLick}>
+          <li
+            key={item}
+            className={
+              selectedIndex === index
+                ? "list-group-item active"
+                : "list-group-item"
+            }
+            onClick={() => {
+              setSelectedIndex(index);
+              onSelectItem(item);
+            }}
+          >
             {item}
           </li>
         ))}
